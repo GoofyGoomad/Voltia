@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://c0d32t1jgkjbn"
+path="res://.godot/imported/royal-brown.aseprite-eeb3bcd6932f6c34a5616f36e0992b99.res"
+
+[deps]
+
+source_file="res://assets/maps/tiles/royal-brown.aseprite"
+dest_files=["res://.godot/imported/royal-brown.aseprite-eeb3bcd6932f6c34a5616f36e0992b99.res"]
+
+[params]
+

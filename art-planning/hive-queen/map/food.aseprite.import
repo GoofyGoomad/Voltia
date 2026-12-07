@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://b8150ly3y441k"
+path="res://.godot/imported/food.aseprite-1493d62c850a816943788486c091575c.res"
+
+[deps]
+
+source_file="res://art-planning/hive-queen/map/food.aseprite"
+dest_files=["res://.godot/imported/food.aseprite-1493d62c850a816943788486c091575c.res"]
+
+[params]
+

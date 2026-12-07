@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://yn614ttobhgo"
+path="res://.godot/imported/egg.aseprite-b8ccbb1c58afcb4504dc5224c7d8d9bd.res"
+
+[deps]
+
+source_file="res://art-planning/hive-queen/egg.aseprite"
+dest_files=["res://.godot/imported/egg.aseprite-b8ccbb1c58afcb4504dc5224c7d8d9bd.res"]
+
+[params]
+

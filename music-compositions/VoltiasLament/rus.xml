@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegionUISettings>
+  <RegionUISetting grid-type="GridTypeBeat" samples-per-pixel="25" follow-playhead="1" play-selection="1" snap-mode="SnapMagnetic" zoom-focus="ZoomFocusLeft" mouse-mode="MouseContent" note-mode="Sustained" x-origin="a2560299000" recording_length="1|0|0" color-mode="TrackColor" draw-length="GridTypeNone" draw-velocity="-1" channel="-1" note-min="35" note-max="99" inspector-visible="0" width="2560" height="1405" x="0" y="0" id="2733"/>
+</RegionUISettings>
