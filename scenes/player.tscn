@@ -1,12 +1,14 @@
 [gd_scene format=4 uid="uid://cilj3by0uym1q"]
 
 [ext_resource type="Script" uid="uid://vsjia1srvno5" path="res://scripts/player/Body.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://boilqr2v1fwu2" path="res://scripts/Player.cs" id="1_smehm"]
 [ext_resource type="Texture2D" uid="uid://1x4tovt3trq2" path="res://assets/terran-empire/TE-Captain.svg" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://0nmlaln6ecch" path="res://assets/maps/tiles/leaf-grass-tile.svg" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bn8xphqloc81w" path="res://assets/terran-empire/TE-Hand.svg" id="4_dqkch"]
-[ext_resource type="Script" uid="uid://cfqg0mjked72c" path="res://scripts/player/Equipped.cs" id="4_qlg0r"]
+[ext_resource type="Script" uid="uid://bl5bk5m27x4g" path="res://scripts/player/body/equipped/Equipped.cs" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://eimudmj0oe7f" path="res://assets/weapons/LR-917.svg" id="5_fjrip"]
-[ext_resource type="Texture2D" uid="uid://fbroxr84uuhm" path="res://assets/weapons/LR-917-1.svg" id="6_smehm"]
+[ext_resource type="Script" uid="uid://dcdm0w3vw6gl0" path="res://scripts/player/body/equipped/Hand.cs" id="9_ur7pv"]
+[ext_resource type="Script" uid="uid://dyolu4yw7rhpw" path="res://scripts/player/body/equipped/LR917.cs" id="10_y4r1p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dqkch"]
 texture = ExtResource("3_qhqgy")
@@ -49,17 +51,6 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_fjrip")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_smehm")
-}],
-"loop": 1,
-"name": &"LR-917",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("4_dqkch")
 }],
 "loop": 1,
@@ -67,7 +58,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_opntb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fjrip")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Player" type="Node2D" unique_id=426630753]
+script = ExtResource("1_smehm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1019703983]
 tile_map_data = PackedByteArray("AAD4/wgAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wAAAAAAAAAAAAD4//z/AAAAAAAAAAD4//j/AAAAAAAAAAD8//j/AAAAAAAAAAAAAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAD8//z/AAAAAAAAAAAIAPz/AAAAAAAAAAAEAPz/AAAAAAAAAAD8/wAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=")
@@ -77,7 +80,7 @@ collision_enabled = false
 [node name="Body" type="CharacterBody2D" parent="." unique_id=1409972521]
 script = ExtResource("1_g2els")
 
-[node name="Physical" type="CollisionShape2D" parent="Body" unique_id=1536423285]
+[node name="Collision" type="CollisionShape2D" parent="Body" unique_id=1536423285]
 position = Vector2(-9, 58)
 shape = SubResource("RectangleShape2D_dqkch")
 
@@ -87,10 +90,22 @@ sprite_frames = SubResource("SpriteFrames_0x7l4")
 [node name="GameCamera" type="Camera2D" parent="Body" unique_id=2084200671]
 zoom = Vector2(0.4, 0.4)
 
-[node name="Equipped" type="Node2D" parent="Body" unique_id=1289046270]
-script = ExtResource("4_qlg0r")
+[node name="Equipped" type="Node2D" parent="Body" unique_id=1680828952]
+rotation = -0.05447603
+script = ExtResource("4_fjrip")
 
-[node name="Hand" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=912113891]
-position = Vector2(-6, 38)
+[node name="Hand" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=912113891 node_paths=PackedStringArray("_player", "_equipped")]
+position = Vector2(79, 36)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"hand"
+script = ExtResource("9_ur7pv")
+_player = NodePath("../../..")
+_equipped = NodePath("..")
+
+[node name="LR917" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=1166336771 node_paths=PackedStringArray("_player", "_equipped")]
+position = Vector2(172.41751, 70.49255)
+rotation = 0.05235988
+sprite_frames = SubResource("SpriteFrames_opntb")
+script = ExtResource("10_y4r1p")
+_player = NodePath("../../..")
+_equipped = NodePath("..")

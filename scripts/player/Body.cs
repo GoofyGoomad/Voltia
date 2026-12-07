@@ -5,7 +5,6 @@ public partial class Body : CharacterBody2D
 {
 	public override void _Ready()
 	{
-		Equipped.EquippedWeapon = "Hand";
 	}
 	public const float Speed = 1000.0f;
 

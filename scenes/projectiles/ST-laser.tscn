@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bpgg4j5rpn0e"]
+
+[ext_resource type="Script" uid="uid://ibi412q4uwu6" path="res://scripts/projectiles/StLaser.cs" id="1_3r1pr"]
+[ext_resource type="Texture2D" uid="uid://fbroxr84uuhm" path="res://assets/projectiles/ST-laser.svg" id="1_cjikt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_opntb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cjikt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="laser" type="Node2D" unique_id=1584316029]
+script = ExtResource("1_3r1pr")
+
+[node name="visual" type="AnimatedSprite2D" parent="." unique_id=1875963788]
+position = Vector2(5, 71)
+sprite_frames = SubResource("SpriteFrames_opntb")

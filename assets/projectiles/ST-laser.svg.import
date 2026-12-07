@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fbroxr84uuhm"
-path="res://.godot/imported/LR-917-1.svg-008a4946e7d6cda52b5f3446698fb0d6.ctex"
+path="res://.godot/imported/ST-laser.svg-665f13d83988353740abd76df83ff260.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapons/LR-917-1.svg"
-dest_files=["res://.godot/imported/LR-917-1.svg-008a4946e7d6cda52b5f3446698fb0d6.ctex"]
+source_file="res://assets/projectiles/ST-laser.svg"
+dest_files=["res://.godot/imported/ST-laser.svg-665f13d83988353740abd76df83ff260.ctex"]
 
 [params]
 
