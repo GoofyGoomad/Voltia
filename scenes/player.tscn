@@ -1,7 +1,36 @@
-[gd_scene format=3 uid="uid://cilj3by0uym1q"]
+[gd_scene format=4 uid="uid://cilj3by0uym1q"]
 
-[ext_resource type="Script" uid="uid://vsjia1srvno5" path="res://scripts/Player/Body.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://vsjia1srvno5" path="res://scripts/player/Body.cs" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://1x4tovt3trq2" path="res://assets/terran-empire/TE-Captain.svg" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://0nmlaln6ecch" path="res://assets/maps/tiles/leaf-grass-tile.svg" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bn8xphqloc81w" path="res://assets/terran-empire/TE-Hand.svg" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cfqg0mjked72c" path="res://scripts/player/Equipped.cs" id="4_qlg0r"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dqkch"]
+texture = ExtResource("3_qhqgy")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0x7l4"]
+sources/0 = SubResource("TileSetAtlasSource_dqkch")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(108, 104)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0x7l4"]
 animations = [{
@@ -14,14 +43,40 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dqkch")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Player" type="Node2D" unique_id=426630753]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1019703983]
+tile_map_data = PackedByteArray("AAD4/wgAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wAAAAAAAAAAAAD4//z/AAAAAAAAAAD4//j/AAAAAAAAAAD8//j/AAAAAAAAAAAAAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAD8//z/AAAAAAAAAAAIAPz/AAAAAAAAAAAEAPz/AAAAAAAAAAD8/wAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_0x7l4")
+collision_enabled = false
 
 [node name="Body" type="CharacterBody2D" parent="." unique_id=1409972521]
 script = ExtResource("1_g2els")
 
-[node name="Hitbox" type="CollisionShape2D" parent="Body" unique_id=1536423285]
+[node name="Physical" type="CollisionShape2D" parent="Body" unique_id=1536423285]
+position = Vector2(-9, 58)
+shape = SubResource("RectangleShape2D_dqkch")
 
 [node name="Visuals" type="AnimatedSprite2D" parent="Body" unique_id=768717674]
 sprite_frames = SubResource("SpriteFrames_0x7l4")
 
 [node name="GameCamera" type="Camera2D" parent="Body" unique_id=2084200671]
+zoom = Vector2(0.4, 0.4)
+
+[node name="Equipped" type="Node2D" parent="Body" unique_id=1289046270]
+script = ExtResource("4_qlg0r")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=912113891]
+position = Vector2(-6, 38)
+sprite_frames = SubResource("SpriteFrames_qhqgy")
