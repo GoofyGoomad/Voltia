@@ -18,6 +18,7 @@ config/icon="uid://dcw56ouloglu4"
 [autoload]
 
 DialogueManager="*uid://c3rodes2l3gxb"
+Equipped="*uid://cfqg0mjked72c"
 
 [dialogue_manager]
 

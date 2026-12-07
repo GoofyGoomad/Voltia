@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://0nmlaln6ecch" path="res://assets/maps/tiles/leaf-grass-tile.svg" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bn8xphqloc81w" path="res://assets/terran-empire/TE-Hand.svg" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://cfqg0mjked72c" path="res://scripts/player/Equipped.cs" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://eimudmj0oe7f" path="res://assets/weapons/LR-917.svg" id="5_fjrip"]
+[ext_resource type="Texture2D" uid="uid://fbroxr84uuhm" path="res://assets/weapons/LR-917-1.svg" id="6_smehm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dqkch"]
 texture = ExtResource("3_qhqgy")
@@ -47,10 +49,21 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("5_fjrip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_smehm")
+}],
+"loop": 1,
+"name": &"LR-917",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("4_dqkch")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"hand",
 "speed": 5.0
 }]
 
@@ -77,6 +90,7 @@ zoom = Vector2(0.4, 0.4)
 [node name="Equipped" type="Node2D" parent="Body" unique_id=1289046270]
 script = ExtResource("4_qlg0r")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=912113891]
+[node name="Hand" type="AnimatedSprite2D" parent="Body/Equipped" unique_id=912113891]
 position = Vector2(-6, 38)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"hand"
