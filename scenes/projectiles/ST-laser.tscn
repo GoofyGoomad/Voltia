@@ -14,10 +14,21 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="laser" type="Node2D" unique_id=1584316029]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_711uo"]
+radius = 11.0
+height = 190.0
+
+[node name="laser" type="Area2D" unique_id=1954607778]
 top_level = true
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_3r1pr")
 
 [node name="visual" type="AnimatedSprite2D" parent="." unique_id=1875963788]
-position = Vector2(5, 71)
 sprite_frames = SubResource("SpriteFrames_opntb")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=673373367]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_711uo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

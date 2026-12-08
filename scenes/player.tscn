@@ -4,10 +4,17 @@
 [ext_resource type="Script" uid="uid://boilqr2v1fwu2" path="res://scripts/Player.cs" id="1_smehm"]
 [ext_resource type="Texture2D" uid="uid://1x4tovt3trq2" path="res://assets/terran-empire/TE-Captain.svg" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://0nmlaln6ecch" path="res://assets/maps/tiles/leaf-grass-tile.svg" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://bddolyu4jg2f5" path="res://scripts/player/body/Health.cs" id="4_a8ls1"]
 [ext_resource type="Texture2D" uid="uid://bn8xphqloc81w" path="res://assets/terran-empire/TE-Hand.svg" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://bl5bk5m27x4g" path="res://scripts/player/body/equipped/Equipped.cs" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://eimudmj0oe7f" path="res://assets/weapons/LR-917.svg" id="5_fjrip"]
+[ext_resource type="Texture2D" uid="uid://caw6vvuj3rojp" path="res://assets/bars/shield-bar.svg" id="5_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://bunfukharol4v" path="res://assets/bars/armour-bar.svg" id="6_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://c3pdrw4aafr0l" path="res://assets/bars/hearts1.svg" id="7_oprun"]
+[ext_resource type="Texture2D" uid="uid://dgpd1g23hvfd" path="res://assets/bars/hearts2.svg" id="8_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://d00qc2jq73voc" path="res://assets/bars/hearts3.svg" id="9_qfm1y"]
 [ext_resource type="Script" uid="uid://dcdm0w3vw6gl0" path="res://scripts/player/body/equipped/Hand.cs" id="9_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://bqplym70ppjri" path="res://assets/bars/hearts4.svg" id="10_fulsm"]
 [ext_resource type="Script" uid="uid://dyolu4yw7rhpw" path="res://scripts/player/body/equipped/LR917.cs" id="10_y4r1p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dqkch"]
@@ -33,6 +40,26 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_0x7l4"]
 sources/0 = SubResource("TileSetAtlasSource_dqkch")
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_6oi1k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_oprun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a8ls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qfm1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_fulsm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
 size = Vector2(108, 104)
 
@@ -46,8 +73,6 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_711uo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
 animations = [{
@@ -82,6 +107,36 @@ collision_enabled = false
 [node name="Body" type="CharacterBody2D" parent="." unique_id=1409972521]
 script = ExtResource("1_g2els")
 
+[node name="Health" type="Node2D" parent="Body" unique_id=1791257772]
+script = ExtResource("4_a8ls1")
+
+[node name="ShieldBar" type="TextureProgressBar" parent="Body/Health" unique_id=1048257380]
+offset_left = -2315.0
+offset_top = 548.0
+offset_right = -1725.0
+offset_bottom = 658.0
+scale = Vector2(2, 2)
+value = 50.0
+texture_under = ExtResource("5_y4r1p")
+texture_progress = ExtResource("5_y4r1p")
+tint_under = Color(1, 1, 1, 0.22352941)
+
+[node name="ArmourBar" type="TextureProgressBar" parent="Body/Health" unique_id=2100635369]
+offset_left = -2303.0
+offset_top = 762.0
+offset_right = -1713.0
+offset_bottom = 872.0
+scale = Vector2(2, 2)
+value = 50.0
+texture_under = ExtResource("6_d2wvv")
+texture_progress = ExtResource("6_d2wvv")
+tint_under = Color(1, 1, 1, 0.22352941)
+
+[node name="HeartBar" type="AnimatedSprite2D" parent="Body/Health" unique_id=676754374]
+position = Vector2(-1687, 1107)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_6oi1k")
+
 [node name="Collision" type="CollisionShape2D" parent="Body" unique_id=1536423285]
 position = Vector2(-9, 58)
 shape = SubResource("RectangleShape2D_dqkch")
@@ -91,14 +146,6 @@ sprite_frames = SubResource("SpriteFrames_0x7l4")
 
 [node name="GameCamera" type="Camera2D" parent="Body" unique_id=2084200671]
 zoom = Vector2(0.4, 0.4)
-
-[node name="ProgressBar" type="ProgressBar" parent="Body/GameCamera" unique_id=608228709]
-material = SubResource("CanvasItemMaterial_711uo")
-offset_left = -2250.0
-offset_top = 810.0
-offset_right = -1103.0
-offset_bottom = 1025.0
-show_percentage = false
 
 [node name="Equipped" type="Node2D" parent="Body" unique_id=1680828952]
 rotation = -0.05447603
@@ -122,9 +169,3 @@ _equipped = NodePath("..")
 
 [node name="Barrel" type="Marker2D" parent="Body/Equipped/LR917" unique_id=649771273]
 position = Vector2(73.014656, -6.845501)
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1048257380]
-offset_left = 3.0
-offset_top = 223.0
-offset_right = 1365.0
-offset_bottom = 862.0

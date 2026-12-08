@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://rooy6d2h1e1i"]
+
+[node name="Chomper" type="CharacterBody2D" unique_id=1378227212]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=748316313]
