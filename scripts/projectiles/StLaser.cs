@@ -1,14 +1,14 @@
-using Godot;
+using System;
 using System.Numerics;
 using System.Threading.Tasks;
-using System;
+using Godot;
 
 public partial class StLaser : Area2D
 {
 	const double bulletSpeed = 8000;
 	const double maxRange = 50000;
 	double distancePassed = 0;
-	double damage = 80;
+	int damage = 80;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -40,10 +40,10 @@ public partial class StLaser : Area2D
 	}
 	private void OnBodyEntered(Node2D body)
 	{
-		QueueFree();
-		if (body.HasMethod("TakeDamage"))
+		if (body is Chomper chomper)
 		{
-			body.TakeDamage(damage);
+			chomper.TakeDamage(damage);
 		}
+		QueueFree();
 	}
 }

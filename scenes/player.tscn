@@ -101,7 +101,9 @@ animations = [{
 script = ExtResource("1_smehm")
 
 [node name="Chomper" parent="." unique_id=1378227212 instance=ExtResource("11_qfm1y")]
-position = Vector2(-502, 95)
+position = Vector2(-847, 107)
+collision_layer = 2
+collision_mask = 2
 
 [node name="Player" type="Node2D" parent="." unique_id=1956459046]
 
