@@ -47,6 +47,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_711uo"]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
 animations = [{
 "frames": [{
@@ -90,6 +92,14 @@ sprite_frames = SubResource("SpriteFrames_0x7l4")
 [node name="GameCamera" type="Camera2D" parent="Body" unique_id=2084200671]
 zoom = Vector2(0.4, 0.4)
 
+[node name="ProgressBar" type="ProgressBar" parent="Body/GameCamera" unique_id=608228709]
+material = SubResource("CanvasItemMaterial_711uo")
+offset_left = -2250.0
+offset_top = 810.0
+offset_right = -1103.0
+offset_bottom = 1025.0
+show_percentage = false
+
 [node name="Equipped" type="Node2D" parent="Body" unique_id=1680828952]
 rotation = -0.05447603
 script = ExtResource("4_fjrip")
@@ -112,3 +122,9 @@ _equipped = NodePath("..")
 
 [node name="Barrel" type="Marker2D" parent="Body/Equipped/LR917" unique_id=649771273]
 position = Vector2(73.014656, -6.845501)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1048257380]
+offset_left = 3.0
+offset_top = 223.0
+offset_right = 1365.0
+offset_bottom = 862.0

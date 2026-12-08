@@ -5,6 +5,7 @@ using System.Numerics;
 
 public partial class LR917 : AnimatedSprite2D
 {
+	bool active = false;
 	[Export]
 	private Player _player;
 
@@ -28,9 +29,10 @@ public partial class LR917 : AnimatedSprite2D
 		{
 			this.FlipV = false;
 		}
+		
 		if (Input.IsActionPressed("Attack"))
 		{
-			if (this.Name == Player.Instance.equippedWeapon)
+			if (this.Name == Player.Instance.equippedWeapon & active == true)
 			{
 				var stlaserScene = GD.Load<PackedScene>("res://scenes/projectiles/ST-laser.tscn");
 				Node2D stlaser = (Node2D)stlaserScene.Instantiate();
@@ -39,13 +41,16 @@ public partial class LR917 : AnimatedSprite2D
 				stlaser.GlobalPosition = GetNode<Marker2D>("Barrel").GlobalPosition;
 				stlaser.GlobalRotation = GetNode<Marker2D>("Barrel").GlobalRotation;
 				GetNode<Marker2D>("Barrel").AddChild(stlaser);
-				await WeaponCooldown();
+				active = false;
+				WeaponCooldown(stlaser);
 			}
 		}
 	}
-	public async Task WeaponCooldown()
+	public async Task WeaponCooldown(Node2D projectile)
 	{
-		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
+		await ToSignal(GetTree().CreateTimer(0.25f), SceneTreeTimer.SignalName.Timeout);
+		active = true;
+		projectile.QueueFree();
 	}
 
 	private void _ChangeWeapon(string weapon)
@@ -55,9 +60,11 @@ public partial class LR917 : AnimatedSprite2D
 			Show();
 			this.Position = _player.Position + new Godot.Vector2(116, 4);
 			Player.Instance.equippedWeapon = this.Name;
+			active = true;
 		} else
 		{
 			Hide();
+			active = false;
 		}
 	}
 }

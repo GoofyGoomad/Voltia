@@ -6,7 +6,7 @@ using System;
 public partial class StLaser : Node2D
 {
 	const double bulletSpeed = 5000;
-	const double maxRange = 500;
+	const double maxRange = 4000;
 	double distancePassed = 0;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()

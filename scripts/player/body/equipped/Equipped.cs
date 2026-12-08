@@ -9,7 +9,7 @@ public partial class Equipped : Node2D
 {
 	public string equippedWeapon = "Hand";
 	//AnimatedSprite2D child = GetNode<AnimatedSprite2D>($"{EquippedWeapon}");
-	int maxDist = 50;
+	int maxDist = 1000;
 
 	[Signal]
 	public delegate void ChangeWeaponWithArgumentEventHandler(string equipWeapon);
