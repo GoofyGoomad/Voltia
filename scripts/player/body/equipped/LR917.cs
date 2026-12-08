@@ -35,7 +35,7 @@ public partial class LR917 : AnimatedSprite2D
 			if (this.Name == Player.Instance.equippedWeapon & active == true)
 			{
 				var stlaserScene = GD.Load<PackedScene>("res://scenes/projectiles/ST-laser.tscn");
-				Area2D stlaser = (Area2D)stlaserScene.Instantiate();
+				StLaser stlaser = (StLaser)stlaserScene.Instantiate();
 				//this.AddChild(stlaser);
 				//GetNode<Node2D>("laser").TopLevel = true;
 				stlaser.GlobalPosition = GetNode<Marker2D>("Barrel").GlobalPosition + new Godot.Vector2(0, -10);

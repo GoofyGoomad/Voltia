@@ -3,14 +3,17 @@ using System.Numerics;
 using System.Threading.Tasks;
 using System;
 
-public partial class StLaser : Node2D
+public partial class StLaser : Area2D
 {
-	const double bulletSpeed = 5000;
-	const double maxRange = 4000;
+	const double bulletSpeed = 8000;
+	const double maxRange = 50000;
 	double distancePassed = 0;
+	double damage = 80;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		//Area2D _stlaser = this;
+		//Connect("body_entered", damage);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -35,9 +38,10 @@ public partial class StLaser : Node2D
 			ProjectileTimeout();
 		}
 	}
-
-	public void _on_body_entered(Node2D body)
+	private void OnBodyEntered(Node2D body)
 	{
 		GD.Print("Bruh");
+		GD.Print(body.Name);
+		QueueFree();
 	}
 }

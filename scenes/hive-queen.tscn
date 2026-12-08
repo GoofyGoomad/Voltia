@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dsf3le8uwgfs6"]
 
+[ext_resource type="Script" uid="uid://bw3vtqcdjxk6p" path="res://scripts/hive-queen-lair/HiveQueen.cs" id="1_ar2lf"]
 [ext_resource type="Texture2D" uid="uid://nh4qxhsq5v6f" path="res://assets/maps/tiles/queens-lair-tileset.svg" id="1_kk5wa"]
 [ext_resource type="SpriteFrames" uid="uid://pd6mykch7o1l" path="res://assets/anims/gord-ha/gordha.res" id="2_chleh"]
 
@@ -14,7 +15,8 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_chleh")
 
-[node name="HiveQueen" type="Node2D" unique_id=1789179774]
+[node name="HiveQueenLair" type="Node2D" unique_id=1789179774]
+script = ExtResource("1_ar2lf")
 
 [node name="LairGround" type="TileMapLayer" parent="." unique_id=1074147738]
 position = Vector2(0, -1)

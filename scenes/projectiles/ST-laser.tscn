@@ -20,8 +20,8 @@ height = 190.0
 
 [node name="laser" type="Area2D" unique_id=1954607778]
 top_level = true
-collision_layer = 4
-collision_mask = 2
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_3r1pr")
 
 [node name="visual" type="AnimatedSprite2D" parent="." unique_id=1875963788]
@@ -31,4 +31,4 @@ sprite_frames = SubResource("SpriteFrames_opntb")
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_711uo")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

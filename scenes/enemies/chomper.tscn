@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://rooy6d2h1e1i"]
+
+[ext_resource type="SpriteFrames" uid="uid://bjmw61mmnmkjk" path="res://assets/anims/chomper/gordha.res" id="1_0c06a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocja5"]
+size = Vector2(86, 276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eo6ns"]
+size = Vector2(189, 98)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qfm1y"]
+
+[node name="Chomper" type="CharacterBody2D" unique_id=1378227212]
+light_mask = 2
+
+[node name="BodyHitbox" type="CollisionShape2D" parent="." unique_id=428864281]
+position = Vector2(42, -138)
+shape = SubResource("RectangleShape2D_ocja5")
+
+[node name="HeadHitbox" type="CollisionShape2D" parent="." unique_id=2017304295]
+position = Vector2(-6.5, -320)
+shape = SubResource("RectangleShape2D_eo6ns")
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=748316313]
+material = SubResource("CanvasItemMaterial_qfm1y")
+position = Vector2(-12, -246)
+sprite_frames = ExtResource("1_0c06a")
