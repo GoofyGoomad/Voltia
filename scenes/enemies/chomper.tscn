@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rooy6d2h1e1i"]
 
 [ext_resource type="SpriteFrames" uid="uid://bjmw61mmnmkjk" path="res://assets/anims/chomper/gordha.res" id="1_0c06a"]
+[ext_resource type="Script" uid="uid://d3pfbcacm7dre" path="res://scripts/enemies/Chomper.cs" id="1_leteo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocja5"]
 size = Vector2(86, 276)
@@ -12,6 +13,7 @@ size = Vector2(189, 98)
 
 [node name="Chomper" type="CharacterBody2D" unique_id=1378227212]
 light_mask = 2
+script = ExtResource("1_leteo")
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="." unique_id=428864281]
 position = Vector2(42, -138)

@@ -40,8 +40,10 @@ public partial class StLaser : Area2D
 	}
 	private void OnBodyEntered(Node2D body)
 	{
-		GD.Print("Bruh");
-		GD.Print(body.Name);
 		QueueFree();
+		if (body.HasMethod("TakeDamage"))
+		{
+			body.TakeDamage(damage);
+		}
 	}
 }
