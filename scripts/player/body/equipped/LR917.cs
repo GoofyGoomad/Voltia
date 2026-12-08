@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 using System;
 using System.Numerics;
 
@@ -29,23 +30,22 @@ public partial class LR917 : AnimatedSprite2D
 		}
 		if (Input.IsActionPressed("Attack"))
 		{
-			GD.Print("Left mouse button clicked");
-			GD.Print(Player.Instance.equippedWeapon);
-			GD.Print(this.Name);
 			if (this.Name == Player.Instance.equippedWeapon)
 			{
 				var stlaserScene = GD.Load<PackedScene>("res://scenes/projectiles/ST-laser.tscn");
-				var stlaser = stlaserScene.Instantiate();
-				AddChild(stlaser);
-				Node2D laser = GetNode<Node2D>("laser");
-				for (int i = 0; i < 60; i++)
-				{
-					//laser.Position = stlaser.Position.MoveToward(this.Position * 100, (float)(delta * 2));
-					GD.Print("SHot fired");
-				}
-				stlaser.QueueFree();
+				Node2D stlaser = (Node2D)stlaserScene.Instantiate();
+				//this.AddChild(stlaser);
+				//GetNode<Node2D>("laser").TopLevel = true;
+				stlaser.GlobalPosition = GetNode<Marker2D>("Barrel").GlobalPosition;
+				stlaser.GlobalRotation = GetNode<Marker2D>("Barrel").GlobalRotation;
+				GetNode<Marker2D>("Barrel").AddChild(stlaser);
+				await WeaponCooldown();
 			}
 		}
+	}
+	public async Task WeaponCooldown()
+	{
+		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
 	}
 
 	private void _ChangeWeapon(string weapon)
@@ -53,7 +53,7 @@ public partial class LR917 : AnimatedSprite2D
 		if (weapon == this.Name)
 		{
 			Show();
-			this.Position = _player.Position + new Godot.Vector2(172, 70);
+			this.Position = _player.Position + new Godot.Vector2(116, 4);
 			Player.Instance.equippedWeapon = this.Name;
 		} else
 		{

@@ -15,6 +15,7 @@ animations = [{
 }]
 
 [node name="laser" type="Node2D" unique_id=1584316029]
+top_level = true
 script = ExtResource("1_3r1pr")
 
 [node name="visual" type="AnimatedSprite2D" parent="." unique_id=1875963788]

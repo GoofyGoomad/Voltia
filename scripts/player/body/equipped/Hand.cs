@@ -33,7 +33,7 @@ public partial class Hand : AnimatedSprite2D
 		if (weapon == this.Name)
 		{
 			Show();
-			this.Position = _player.Position + new Godot.Vector2(187, 38);
+			this.Position = _player.Position + new Godot.Vector2(79, 36);
 			Player.Instance.equippedWeapon = "Hand";
 			if (_equipped.GlobalRotationDegrees > 90 || _equipped.GlobalRotationDegrees < 270)
 			{
