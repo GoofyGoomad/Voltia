@@ -11,6 +11,9 @@ size = Vector2(189, 98)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qfm1y"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0x7l4"]
+size = Vector2(104, 257)
+
 [node name="Chomper" type="CharacterBody2D" unique_id=1378227212]
 light_mask = 2
 script = ExtResource("1_leteo")
@@ -27,3 +30,13 @@ shape = SubResource("RectangleShape2D_eo6ns")
 material = SubResource("CanvasItemMaterial_qfm1y")
 position = Vector2(-12, -246)
 sprite_frames = ExtResource("1_0c06a")
+frame = 6
+frame_progress = 0.34163693
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=263934107]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=167269668]
+position = Vector2(-52, -298.5)
+shape = SubResource("RectangleShape2D_0x7l4")
+
+[connection signal="body_entered" from="AttackArea" to="." method="OnAttackAreaEntered"]

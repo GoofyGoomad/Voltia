@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bqplym70ppjri" path="res://assets/bars/hearts4.svg" id="10_fulsm"]
 [ext_resource type="Script" uid="uid://dyolu4yw7rhpw" path="res://scripts/player/body/equipped/LR917.cs" id="10_y4r1p"]
 [ext_resource type="PackedScene" uid="uid://rooy6d2h1e1i" path="res://scenes/enemies/chomper.tscn" id="11_qfm1y"]
+[ext_resource type="Script" uid="uid://b3i2smbtgwkq4" path="res://scripts/player/body/equipped/CurrentlyEquipped.cs" id="14_fulsm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dqkch"]
 texture = ExtResource("3_qhqgy")
@@ -98,14 +99,14 @@ animations = [{
 }]
 
 [node name="Scene" type="Node2D" unique_id=426630753]
-script = ExtResource("1_smehm")
 
 [node name="Chomper" parent="." unique_id=1378227212 instance=ExtResource("11_qfm1y")]
-position = Vector2(-847, 107)
+position = Vector2(-41, -593)
 collision_layer = 2
 collision_mask = 2
 
 [node name="Player" type="Node2D" parent="." unique_id=1956459046]
+script = ExtResource("1_smehm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Player" unique_id=1019703983]
 tile_map_data = PackedByteArray("AAD4/wgAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wAAAAAAAAAAAAD4//z/AAAAAAAAAAD4//j/AAAAAAAAAAD8//j/AAAAAAAAAAAAAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAD8//z/AAAAAAAAAAAIAPz/AAAAAAAAAAAEAPz/AAAAAAAAAAD8/wAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=")
@@ -161,6 +162,12 @@ zoom = Vector2(0.4, 0.4)
 [node name="Equipped" type="Node2D" parent="Player/Body" unique_id=1680828952]
 rotation = -0.05447603
 script = ExtResource("4_fjrip")
+
+[node name="CurrentlyEquipped" type="Label" parent="Player/Body/Equipped" unique_id=1880664240]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("14_fulsm")
 
 [node name="Hand" type="AnimatedSprite2D" parent="Player/Body/Equipped" unique_id=912113891 node_paths=PackedStringArray("_player", "_equipped")]
 position = Vector2(79, 36)

@@ -18,7 +18,6 @@ config/icon="uid://dcw56ouloglu4"
 [autoload]
 
 DialogueManager="*uid://c3rodes2l3gxb"
-Player="*uid://boilqr2v1fwu2"
 
 [dialogue_manager]
 

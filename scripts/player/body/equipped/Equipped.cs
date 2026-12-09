@@ -32,7 +32,7 @@ public partial class Equipped : Node2D
 		//var mousePos = GetLocalMousePosition();
 		//var dir = Godot.Vector2.Zero.DirectionTo(mousePos);
 		//var dist = mousePos.Length();
-		var weapon = GetNode<AnimatedSprite2D>($"{Player.Instance.equippedWeapon}");
+		var weapon = GetNode<AnimatedSprite2D>($"{GetNode<Label>("CurrentlyEquipped").Text}");
 		//weapon.Position = dir * Math.Min(dist, maxDist);
 		this.LookAt(GetGlobalMousePosition());
 

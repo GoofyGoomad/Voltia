@@ -11,6 +11,8 @@ public partial class LR917 : AnimatedSprite2D
 
 	[Export]
 	private Equipped _equipped;
+	[Export]
+	private CurrentlyEquipped _currentlyEquipped;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -32,7 +34,7 @@ public partial class LR917 : AnimatedSprite2D
 		
 		if (Input.IsActionPressed("Attack"))
 		{
-			if (this.Name == Player.Instance.equippedWeapon & active == true)
+			if (this.Name == GetNode<Label>("../Equipped/CurrentlyEquipped").Text & active == true)
 			{
 				var stlaserScene = GD.Load<PackedScene>("res://scenes/projectiles/ST-laser.tscn");
 				StLaser stlaser = (StLaser)stlaserScene.Instantiate();
@@ -59,7 +61,7 @@ public partial class LR917 : AnimatedSprite2D
 		{
 			Show();
 			this.Position = _player.Position + new Godot.Vector2(116, 4);
-			Player.Instance.equippedWeapon = this.Name;
+			GetNode<Label>("CurrentlyEquipped").Text = this.Name;
 			active = true;
 		} else
 		{
