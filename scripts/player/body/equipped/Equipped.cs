@@ -1,6 +1,5 @@
 
 using Godot;
-using static Player;
 using System.Numerics;
 using System;
 using System.Reflection.Metadata;
@@ -17,10 +16,9 @@ public partial class Equipped : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		foreach(AnimatedSprite2D child in GetChildren())
-		{
-			child.Hide();
-		}
+		GetNode<AnimatedSprite2D>("LR917").Hide();
+		GetNode<AnimatedSprite2D>("Hand").Hide();
+		GetNode<Label>("CurrentlyEquipped").Hide();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

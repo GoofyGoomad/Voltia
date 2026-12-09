@@ -34,7 +34,7 @@ public partial class LR917 : AnimatedSprite2D
 		
 		if (Input.IsActionPressed("Attack"))
 		{
-			if (this.Name == GetNode<Label>("../Equipped/CurrentlyEquipped").Text & active == true)
+			if (this.Name == _currentlyEquipped.Text & active == true)
 			{
 				var stlaserScene = GD.Load<PackedScene>("res://scenes/projectiles/ST-laser.tscn");
 				StLaser stlaser = (StLaser)stlaserScene.Instantiate();
@@ -61,7 +61,7 @@ public partial class LR917 : AnimatedSprite2D
 		{
 			Show();
 			this.Position = _player.Position + new Godot.Vector2(116, 4);
-			GetNode<Label>("CurrentlyEquipped").Text = this.Name;
+			GetParent().GetNode<Label>("CurrentlyEquipped").Text = this.Name;
 			active = true;
 		} else
 		{

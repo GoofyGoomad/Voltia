@@ -174,16 +174,17 @@ position = Vector2(79, 36)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"hand"
 script = ExtResource("9_ur7pv")
-_player = NodePath("../../../..")
+_player = NodePath("../../..")
 _equipped = NodePath("..")
 
-[node name="LR917" type="AnimatedSprite2D" parent="Player/Body/Equipped" unique_id=1166336771 node_paths=PackedStringArray("_player", "_equipped")]
+[node name="LR917" type="AnimatedSprite2D" parent="Player/Body/Equipped" unique_id=1166336771 node_paths=PackedStringArray("_player", "_equipped", "_currentlyEquipped")]
 position = Vector2(116.935326, 4.3735046)
 rotation = 0.05235988
 sprite_frames = SubResource("SpriteFrames_opntb")
 script = ExtResource("10_y4r1p")
-_player = NodePath("../../../..")
+_player = NodePath("../../..")
 _equipped = NodePath("..")
+_currentlyEquipped = NodePath("../CurrentlyEquipped")
 
 [node name="Barrel" type="Marker2D" parent="Player/Body/Equipped/LR917" unique_id=649771273]
 position = Vector2(73.014656, -6.845501)

@@ -34,7 +34,7 @@ public partial class Hand : AnimatedSprite2D
 		{
 			Show();
 			this.Position = _player.Position + new Godot.Vector2(79, 36);
-			GetNode<Label>("CurrentlyEquipped").Text = "Hand";
+			GetParent().GetNode<Label>("CurrentlyEquipped").Text = "Hand";
 			if (_equipped.GlobalRotationDegrees > 90 || _equipped.GlobalRotationDegrees < 270)
 			{
 				this.FlipV = true;
