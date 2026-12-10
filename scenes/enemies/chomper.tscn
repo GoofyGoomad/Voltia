@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d3pfbcacm7dre" path="res://scripts/enemies/Chomper.cs" id="1_leteo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocja5"]
-size = Vector2(86, 276)
+size = Vector2(86, 125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eo6ns"]
 size = Vector2(189, 98)
@@ -12,14 +12,14 @@ size = Vector2(189, 98)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qfm1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0x7l4"]
-size = Vector2(104, 257)
+size = Vector2(104, 319)
 
 [node name="Chomper" type="CharacterBody2D" unique_id=1378227212]
 light_mask = 2
 script = ExtResource("1_leteo")
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="." unique_id=428864281]
-position = Vector2(42, -138)
+position = Vector2(42, -213.5)
 shape = SubResource("RectangleShape2D_ocja5")
 
 [node name="HeadHitbox" type="CollisionShape2D" parent="." unique_id=2017304295]
@@ -36,7 +36,7 @@ frame_progress = 0.34163693
 [node name="AttackArea" type="Area2D" parent="." unique_id=263934107]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=167269668]
-position = Vector2(-52, -298.5)
+position = Vector2(-52, -267.5)
 shape = SubResource("RectangleShape2D_0x7l4")
 
 [connection signal="body_entered" from="AttackArea" to="." method="OnAttackAreaEntered"]

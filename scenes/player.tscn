@@ -46,16 +46,16 @@ sources/0 = SubResource("TileSetAtlasSource_dqkch")
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_oprun")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_a8ls1")
+"texture": ExtResource("10_fulsm")
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_qfm1y")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_fulsm")
+"texture": ExtResource("8_a8ls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oprun")
 }],
 "loop": 1,
 "name": &"default",

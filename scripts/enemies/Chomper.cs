@@ -7,6 +7,7 @@ public partial class Chomper : CharacterBody2D
 	int health = 100;
 	int damage = 100;
 	int speed = 1001;
+	int[] inRange = [];
 	string facing = "left";
 	public override void _Ready()
 	{
